@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio CV — Daniel Riquelme &amp; Pamela Núñez</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top" class="brand" id="btnVolverInicio">Portafolio CV</a>
+    <div class="nav-actions">
+      <button type="button" class="chip-nav" data-abrir-perfil="1">Daniel Riquelme</button>
+      <button type="button" class="chip-nav" data-abrir-perfil="2">Pamela Núñez</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Vista principal: únicamente los 2 perfiles -->
+    <section id="vistaPerfiles" class="profiles-showcase">
+      <header class="showcase-head">
+        <p class="eyebrow">Portafolio Académico · JWT</p>
+        <h1>Dos perfiles, dos espacios exclusivos</h1>
+        <p class="subtitle">Selecciona un integrante para ver su CV, iniciar sesión y administrar su CRUD.</p>
+      </header>
+
+      <div class="profiles-grid" id="perfilesGrid">
+        <article class="profile-card theme-daniel" data-perfil-id="1">
+          <div class="card-top">
+            <span class="role-tag">Perfil 01</span>
+            <span class="badge-in">in</span>
+          </div>
+          <h2 class="profile-name">Daniel Riquelme</h2>
+          <p class="profile-role">Estudiante de Ingeniería Civil Informática</p>
+          <div class="card-footer">
+            <button type="button" class="btn-solid" data-ver-perfil="1">Ver detalle</button>
+          </div>
+        </article>
+
+        <article class="profile-card theme-pamela" data-perfil-id="2">
+          <div class="card-top">
+            <span class="role-tag">Perfil 02</span>
+            <span class="badge-in">in</span>
+          </div>
+          <h2 class="profile-name">Pamela Núñez</h2>
+          <p class="profile-role">Estudiante de Ingeniería Civil Informática</p>
+          <div class="card-footer">
+            <button type="button" class="btn-solid" data-ver-perfil="2">Ver detalle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vista exclusiva del perfil seleccionado -->
+    <section id="vistaDetallePerfil" class="cv-workspace hidden" aria-live="polite">
+      <div class="cv-topbar">
+        <button type="button" id="btnVolverPerfiles" class="btn-ghost">← Volver a perfiles</button>
+        <div class="session-controls">
+          <span id="estadoSesionPerfil" class="session-pill">Modo lectura</span>
+          <button type="button" id="btnAbrirLoginPerfil" class="btn-solid">Iniciar sesión</button>
+          <button type="button" id="btnLogoutPerfil" class="btn-ghost hidden">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <article id="hojaCv" class="cv-sheet">
+        <header class="cv-header">
+          <div>
+            <p class="cv-kicker" id="cvKicker">Perfil exclusivo</p>
+            <h2 id="cvNombre" class="cv-name">Daniel Riquelme</h2>
+            <p id="cvFormacion" class="cv-formation">Estudiante de Ingeniería Civil Informática</p>
+            <p id="cvDescripcion" class="cv-description"></p>
+          </div>
+          <button type="button" id="btnEditarPerfilActual" class="btn-ghost auth-only hidden">
+            Editar perfil
+          </button>
+        </header>
+
+        <div class="cv-columns">
+          <aside class="cv-sidebar">
+            <section class="cv-block">
+              <div class="block-head">
+                <h3>Habilidades</h3>
+                <button type="button" id="btnNuevaHabilidad" class="btn-mini auth-only hidden">+ Agregar</button>
+              </div>
+              <p class="block-hint">Base API: Python, C, Java, PHP, Laravel · Extra: Inglés, JavaScript, PSeInt</p>
+              <ul id="listaHabilidades" class="skill-list"></ul>
+            </section>
+
+            <section class="cv-block">
+              <div class="block-head">
+                <h3>Cursos</h3>
+                <button type="button" id="btnNuevoCurso" class="btn-mini auth-only hidden">+ Agregar</button>
+              </div>
+              <div id="listaCursos" class="stack-list"></div>
+            </section>
+          </aside>
+
+          <div class="cv-main">
+            <section class="cv-block">
+              <div class="block-head">
+                <div>
+                  <h3>Proyectos</h3>
+                  <p class="block-hint">Máximo 2 proyectos por usuario (validación CRUD)</p>
+                </div>
+                <button type="button" id="btnNuevoProyecto" class="btn-mini auth-only hidden">+ Nuevo proyecto</button>
+              </div>
+              <div id="listaProyectos" class="stack-list"></div>
+            </section>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Modal de inicio de sesión exclusivo del perfil abierto -->
+  <dialog id="modalLogin" class="modal">
+    <form id="formLogin" method="dialog" class="modal-box">
+      <h3 id="tituloModalLogin">Iniciar sesión</h3>
+      <p id="subtituloModalLogin" class="modal-hint">Acceso exclusivo para este perfil.</p>
+      <label>
+        Correo
+        <input type="email" id="loginEmail" required autocomplete="username" />
+      </label>
+      <label>
+        Contraseña
+        <input type="password" id="loginPassword" required autocomplete="current-password" />
+      </label>
+      <p id="loginError" class="error-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="btnCerrarLogin" class="btn-ghost">Cancelar</button>
+        <button type="submit" class="btn-solid">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal CRUD para crear / modificar -->
+  <dialog id="modalCrud" class="modal">
+    <form id="formCrud" method="dialog" class="modal-box">
+      <h3 id="tituloModalCrud">Registro</h3>
+      <div id="camposCrud"></div>
+      <p id="crudError" class="error-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="btnCerrarCrud" class="btn-ghost">Cancelar</button>
+        <button type="submit" class="btn-solid">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+:root {
+  --bg: #faf9f7;
+  --ink: #1f1d1b;
+  --muted: #67625d;
+  --line: rgba(31, 29, 27, 0.14);
+  --radius-xl: 24px;
+  --radius-md: 14px;
+
+  /* Tema exclusivo 1: Daniel Riquelme (naranjo pastel) */
+  --daniel-bg: #fde8d7;
+  --daniel-surface: #fff5ec;
+  --daniel-accent: #c96a32;
+  --daniel-border: #eab996;
+
+  /* Tema exclusivo 2: Pamela Núñez (rosado pastel con gris) */
+  --pamela-bg: #f6e4ea;
+  --pamela-surface: #e8e6e8;
+  --pamela-accent: #9c5b73;
+  --pamela-border: #d7c7cf;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Barra superior elegante */
+.topbar {
+  max-width: 1120px;
+  margin: 22px auto 0;
+  padding: 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-nav {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 20px 84px;
+}
+
+/* Portada: solo los 2 perfiles */
+.showcase-head {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.eyebrow {
+  font-family: system-ui, sans-serif;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.showcase-head h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.96rem;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.profile-card {
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(160deg, var(--card-surface) 0%, var(--card-bg) 100%);
+  box-shadow: 0 18px 40px rgba(31, 29, 27, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(31, 29, 27, 0.1);
+}
+
+.theme-daniel {
+  --card-bg: var(--daniel-bg);
+  --card-surface: var(--daniel-surface);
+  --card-accent: var(--daniel-accent);
+  --card-border: var(--daniel-border);
+}
+
+.theme-pamela {
+  --card-bg: var(--pamela-bg);
+  --card-surface: var(--pamela-surface);
+  --card-accent: var(--pamela-accent);
+  --card-border: var(--pamela-border);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.role-tag {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+}
+
+.badge-in {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--card-accent);
+  color: var(--card-accent);
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-name {
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  font-weight: 500;
+  margin-top: 24px;
+}
+
+.profile-role {
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+.card-footer {
+  margin-top: 28px;
+}
+
+/* Vista interior del CV (editorial limpia, sin foto) */
+.cv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.session-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.session-pill {
+  font-family: system-ui, sans-serif;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.cv-sheet {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--sheet-border, var(--line));
+  background: var(--sheet-bg, #fff);
+  padding: 44px;
+  box-shadow: 0 22px 54px rgba(31, 29, 27, 0.07);
+}
+
+.cv-sheet.theme-daniel {
+  --sheet-bg: linear-gradient(180deg, #fffaf6 0%, var(--daniel-bg) 100%);
+  --sheet-border: var(--daniel-border);
+  --accent: var(--daniel-accent);
+}
+
+.cv-sheet.theme-pamela {
+  --sheet-bg: linear-gradient(180deg, #f4f2f4 0%, var(--pamela-bg) 100%);
+  --sheet-border: var(--pamela-border);
+  --accent: var(--pamela-accent);
+}
+
+.cv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-kicker {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent, var(--muted));
+  margin-bottom: 6px;
+}
+
+.cv-name {
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cv-formation {
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  margin-top: 6px;
+}
+
+.cv-columns {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 32px;
+}
+
+.cv-block {
+  margin-bottom: 28px;
+}
+
+.block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.block-head h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: system-ui, sans-serif;
+}
+
+.block-hint {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-item {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack-list {
+  display: grid;
+  gap: 14px;
+}
+
+.entry-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.entry-title {
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+}
+
+.entry-meta {
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Botones */
+.btn-solid {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.btn-mini {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-action {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.btn-danger {
+  color: #991b1b;
+}
+
+/* Modales */
+.modal {
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 0;
+  margin: auto;
+  width: min(440px, calc(100% - 32px));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.modal::backdrop {
+  background: rgba(20, 18, 16, 0.45);
+}
+
+.modal-box {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-hint,
+.error-text {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.error-text {
+  color: #b91c1c;
+}
+
+.modal-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .profiles-grid,
+  .cv-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-sheet {
+    padding: 26px 20px;
+  }
+}
